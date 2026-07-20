@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+@import "tailwindcss";
+
+:root {
+  --radius: 12px;
+
+  --background: #f8fafc;
+  --foreground: #0f172a;
+
+  --primary: #7d1c27;
+  --primary-foreground: #ffffff;
+
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+
+  --border: #e2e8f0;
+
+  --card: #ffffff;
+}
+
+html {
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Enforce maroon primary theme for existing blue utility usage. */
+.text-blue-500,
+.text-blue-600,
+.text-blue-700,
+.hover\:text-blue-500:hover,
+.hover\:text-blue-600:hover,
+.hover\:text-blue-700:hover {
+  color: #7d1c27 !important;
+}
+
+.bg-blue-50,
+.bg-blue-100,
+.bg-blue-500,
+.bg-blue-600,
+.bg-blue-700,
+.hover\:bg-blue-50:hover,
+.hover\:bg-blue-100:hover,
+.hover\:bg-blue-600:hover,
+.hover\:bg-blue-700:hover {
+  background-color: #7d1c27 !important;
+  color: #ffffff !important;
+}
+
+.border-blue-100,
+.border-blue-200,
+.border-blue-300,
+.border-blue-500,
+.border-blue-600,
+.focus\:border-blue-500:focus,
+.focus\:border-blue-600:focus,
+.focus-visible\:border-blue-500:focus-visible,
+.focus-visible\:border-blue-600:focus-visible {
+  border-color: #7d1c27 !important;
+}
+
+.ring-blue-500,
+.ring-blue-600,
+.focus\:ring-blue-500:focus,
+.focus\:ring-blue-600:focus,
+.focus-visible\:ring-blue-500:focus-visible,
+.focus-visible\:ring-blue-600:focus-visible {
+  --tw-ring-color: #7d1c27 !important;
+}
+
+.hover\:bg-blue-500:hover,
+.hover\:bg-blue-600:hover,
+.hover\:bg-blue-700:hover,
+.active\:bg-blue-500:active,
+.active\:bg-blue-600:active,
+.active\:bg-blue-700:active {
+  background-color: #65141e !important;
+}
+
+.data-\[state\=checked\]\:bg-blue-600[data-state="checked"],
+.data-\[state\=active\]\:bg-blue-600[data-state="active"],
+.data-\[state\=active\]\:text-blue-600[data-state="active"] {
+  background-color: #7d1c27 !important;
+  color: #ffffff !important;
+}
+
+.disabled\:bg-blue-300:disabled,
+.disabled\:text-blue-300:disabled,
+.disabled\:border-blue-300:disabled {
+  background-color: #b06b73 !important;
+  border-color: #b06b73 !important;
+  color: #ffffff !important;
+}

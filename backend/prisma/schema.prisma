@@ -1,0 +1,652 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+//////////////////////////////////////////////////////
+// ENUM
+//////////////////////////////////////////////////////
+
+enum Role {
+  ADMIN
+  STUDENT
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum PackageType {
+  FREE
+  BASIC
+  PREMIUM
+  ULTIMATE
+}
+
+enum ModuleStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum QuizStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REFUNDED
+}
+
+enum NotificationType {
+  INFO
+  SUCCESS
+  WARNING
+  ERROR
+}
+
+//////////////////////////////////////////////////////
+// USER
+//////////////////////////////////////////////////////
+
+model User {
+  id String @id @default(uuid())
+
+  name String
+
+  email String @unique
+
+  password String
+
+  phone String?
+
+  avatar String?
+
+  role Role
+
+  status UserStatus @default(ACTIVE)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  deletedAt DateTime?
+
+  studentProfile StudentProfile?
+
+  refreshTokens RefreshToken[]
+
+  notifications Notification[]
+
+  activityLogs ActivityLog[]
+
+  AuditLog AuditLog[]
+
+  @@index([email])
+  @@index([role])
+  @@index([status])
+}
+
+//////////////////////////////////////////////////////
+// STUDENT PROFILE
+//////////////////////////////////////////////////////
+
+model StudentProfile {
+  id String @id @default(uuid())
+
+  userId String @unique
+
+  nim String @unique
+
+  semester Int
+
+  packageId String?
+
+  package Package? @relation(fields: [packageId], references: [id])
+
+  progress Int @default(0)
+
+  joinedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  transactions Transaction[]
+
+  certificates Certificate[]
+
+  quizAttempts QuizAttempt[]
+
+  @@index([nim])
+  @@index([semester])
+  @@index([packageId])
+}
+
+//////////////////////////////////////////////////////
+// REFRESH TOKEN
+//////////////////////////////////////////////////////
+
+model RefreshToken {
+  id String @id @default(uuid())
+
+  userId String
+
+  token String @unique
+
+  expiredAt DateTime
+
+  revoked Boolean @default(false)
+
+  ipAddress String?
+
+  userAgent String?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiredAt])
+}
+
+//////////////////////////////////////////////////////
+// NOTIFICATION
+//////////////////////////////////////////////////////
+
+model Notification {
+  id String @id @default(uuid())
+
+  userId String
+
+  title String
+
+  message String @db.Text
+
+  type NotificationType
+
+  isRead Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([isRead])
+}
+
+//////////////////////////////////////////////////////
+// ACTIVITY LOG
+//////////////////////////////////////////////////////
+
+model ActivityLog {
+  id String @id @default(uuid())
+
+  userId String
+
+  action String
+
+  entity String
+
+  entityId String?
+
+  method String?
+
+  endpoint String?
+
+  ipAddress String?
+
+  userAgent String?
+
+  requestId String?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+//////////////////////////////////////////////////////
+// MODULE CATEGORY
+//////////////////////////////////////////////////////
+
+model ModuleCategory {
+  id String @id @default(uuid())
+
+  name String @unique
+
+  slug String @unique
+
+  description String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  modules Module[]
+}
+
+//////////////////////////////////////////////////////
+// MODULE
+//////////////////////////////////////////////////////
+
+model Module {
+  id String @id @default(uuid())
+
+  categoryId String?
+
+  title String
+
+  slug String @unique
+
+  description String @db.Text
+
+  thumbnail String?
+
+  video String?
+
+  pdf String?
+
+  duration Int?
+
+  orderNumber Int @default(1)
+
+  status ModuleStatus @default(DRAFT)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  deletedAt DateTime?
+
+  category ModuleCategory? @relation(fields: [categoryId], references: [id])
+
+  attachments ModuleAttachment[]
+
+  quizzes Quiz[]
+
+  certificates  Certificate[]
+  PackageModule PackageModule[]
+
+  @@index([status])
+  @@index([categoryId])
+  @@index([slug])
+}
+
+//////////////////////////////////////////////////////
+// MODULE ATTACHMENT
+//////////////////////////////////////////////////////
+
+model ModuleAttachment {
+  id String @id @default(uuid())
+
+  moduleId String
+
+  fileName String
+
+  originalName String
+
+  mimeType String
+
+  fileSize Int
+
+  filePath String
+
+  createdAt DateTime @default(now())
+
+  module Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+}
+
+//////////////////////////////////////////////////////
+// QUIZ
+//////////////////////////////////////////////////////
+
+model Quiz {
+  id String @id @default(uuid())
+
+  moduleId String
+
+  title String
+
+  description String? @db.Text
+
+  duration Int
+
+  passingScore Int
+
+  maxAttempt Int @default(3)
+
+  status QuizStatus @default(DRAFT)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  module Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  questions Question[]
+
+  attempts QuizAttempt[]
+
+  @@index([moduleId])
+  @@index([status])
+}
+
+//////////////////////////////////////////////////////
+// QUESTION
+//////////////////////////////////////////////////////
+
+model Question {
+  id String @id @default(uuid())
+
+  quizId String
+
+  question String @db.Text
+
+  type QuestionType
+
+  explanation String? @db.Text
+
+  orderNumber Int
+
+  score Int @default(1)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  quiz Quiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  options QuestionOption[]
+
+  answers StudentAnswer[]
+
+  @@index([quizId])
+  @@index([orderNumber])
+}
+
+//////////////////////////////////////////////////////
+// QUESTION OPTION
+//////////////////////////////////////////////////////
+
+model QuestionOption {
+  id String @id @default(uuid())
+
+  questionId String
+
+  optionLabel String
+
+  optionText String
+
+  isCorrect Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+}
+
+//////////////////////////////////////////////////////
+// QUIZ ATTEMPT
+//////////////////////////////////////////////////////
+
+model QuizAttempt {
+  id String @id @default(uuid())
+
+  quizId String
+
+  studentId String
+
+  startedAt DateTime @default(now())
+
+  finishedAt DateTime?
+
+  score Int?
+
+  passed Boolean?
+
+  createdAt DateTime @default(now())
+
+  quiz Quiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  answers StudentAnswer[]
+}
+
+//////////////////////////////////////////////////////
+// STUDENT ANSWER
+//////////////////////////////////////////////////////
+
+model StudentAnswer {
+  id String @id @default(uuid())
+
+  attemptId String
+
+  questionId String
+
+  selectedOptionId String?
+
+  essayAnswer String? @db.Text
+
+  isCorrect Boolean?
+
+  score Int?
+
+  createdAt DateTime @default(now())
+
+  attempt QuizAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+}
+
+//////////////////////////////////////////////////////
+// PACKAGE
+//////////////////////////////////////////////////////
+
+model Package {
+  id String @id @default(uuid())
+
+  name String @unique
+
+  slug String @unique
+
+  description String? @db.Text
+
+  price Decimal @db.Decimal(12, 2)
+
+  durationDays Int
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  deletedAt DateTime?
+
+  students StudentProfile[]
+
+  modules PackageModule[]
+
+  transactions Transaction[]
+}
+
+//////////////////////////////////////////////////////
+// PACKAGE MODULE
+//////////////////////////////////////////////////////
+
+model PackageModule {
+  id String @id @default(uuid())
+
+  packageId String
+
+  moduleId String
+
+  createdAt DateTime @default(now())
+
+  package Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  module Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@unique([packageId, moduleId])
+}
+
+//////////////////////////////////////////////////////
+// TRANSACTION
+//////////////////////////////////////////////////////
+
+model Transaction {
+  id String @id @default(uuid())
+
+  studentId String
+
+  packageId String
+
+  invoiceNumber String @unique
+
+  amount Decimal @db.Decimal(12, 2)
+
+  paymentProof String?
+
+  status PaymentStatus @default(PENDING)
+
+  notes String? @db.Text
+
+  paidAt DateTime?
+
+  approvedAt DateTime?
+
+  rejectedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  package Package @relation(fields: [packageId], references: [id])
+
+  @@index([studentId])
+  @@index([packageId])
+  @@index([status])
+  @@index([invoiceNumber])
+}
+
+//////////////////////////////////////////////////////
+// CERTIFICATE
+//////////////////////////////////////////////////////
+
+model Certificate {
+  id String @id @default(uuid())
+
+  studentId String
+
+  moduleId String
+
+  certificateNumber String @unique
+
+  fileUrl String
+
+  generatedAt DateTime @default(now())
+
+  downloadedAt DateTime?
+
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  module Module @relation(fields: [moduleId], references: [id])
+
+  @@index([studentId])
+  @@index([moduleId])
+}
+
+//////////////////////////////////////////////////////
+// PAYMENT SETTING
+//////////////////////////////////////////////////////
+
+model PaymentSetting {
+  id String @id @default(uuid())
+
+  bankName String
+
+  accountNumber String
+
+  accountHolder String
+
+  qrisImage String?
+
+  updatedAt DateTime @updatedAt
+}
+
+//////////////////////////////////////////////////////
+// SYSTEM SETTING
+//////////////////////////////////////////////////////
+
+model Setting {
+  id String @id @default(uuid())
+
+  settingKey String @unique
+
+  settingValue String? @db.Text
+
+  description String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+}
+
+//////////////////////////////////////////////////////
+// AUDIT LOG
+//////////////////////////////////////////////////////
+
+model AuditLog {
+  id String @id @default(uuid())
+
+  userId String?
+
+  action String
+
+  entity String
+
+  entityId String?
+
+  oldValue Json?
+
+  newValue Json?
+
+  ipAddress String?
+
+  userAgent String?
+
+  requestId String?
+
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([entity])
+  @@index([createdAt])
+}
+
+model Announcement {
+  id          String   @id @default(uuid())
+  title       String
+  description String   @db.Text
+  publishDate DateTime @default(now())
+  status      String   @default("PUBLISHED") // DRAFT, PUBLISHED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
