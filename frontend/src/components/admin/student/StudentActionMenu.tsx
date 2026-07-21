@@ -73,7 +73,7 @@ export function StudentActionMenu({
         onClick={() =>
           setOpen((prev) => !prev)
         }
-        className="rounded-lg p-2 transition hover:bg-slate-100"
+        className="rounded-lg p-2 transition "
       >
         <MoreVertical size={18} />
       </button>
