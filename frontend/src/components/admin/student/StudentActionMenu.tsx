@@ -102,7 +102,7 @@ export function StudentActionMenu({
               setOpen(false);
               onEdit(student);
             }}
-            className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-slate-100"
+            className="flex w-full items-center gap-3 px-4 py-3 text-left transition "
           >
             <Pencil size={17} />
 
