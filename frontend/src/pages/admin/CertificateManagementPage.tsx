@@ -278,11 +278,11 @@ export default function CertificateManagementPage() {
           <div className="flex flex-col gap-3 border-t border-slate-100 px-6 py-4 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
             <p>Menampilkan {certificateList.length} dari {totalItems} sertifikat</p>
             <div className="flex items-center gap-2">
-              <Button variant="outline" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={currentPage === 1}><ChevronLeft size={16} />Sebelumnya</Button>
+              <Button variant="outline" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={currentPage === 1}><ChevronLeft size={16} /></Button>
               <div className="flex items-center gap-1">
                 {pageNumbers.map((page) => <button key={page} onClick={() => setCurrentPage(page)} className={`h-9 w-9 rounded-lg border text-sm font-semibold ${currentPage === page ? "border-blue-500 bg-blue-500 text-white" : "border-slate-200 text-slate-700 hover:bg-slate-100"}`}>{page}</button>)}
               </div>
-              <Button variant="outline" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={currentPage === totalPages}>Berikutnya<ChevronRight size={16} /></Button>
+              <Button variant="outline" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={currentPage === totalPages}><ChevronRight size={16} /></Button>
             </div>
           </div>
         )}

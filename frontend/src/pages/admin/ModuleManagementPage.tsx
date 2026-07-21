@@ -498,7 +498,6 @@ export default function ModuleManagementPage() {
             <div className="flex items-center gap-2">
               <Button variant="outline" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={currentPage === 1}>
                 <ChevronLeft size={16} />
-                Sebelumnya
               </Button>
               <div className="flex items-center gap-1">
                 {pageNumbers.map((page) => (
@@ -512,7 +511,7 @@ export default function ModuleManagementPage() {
                 ))}
               </div>
               <Button variant="outline" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={currentPage === totalPages}>
-                Berikutnya
+              
                 <ChevronRight size={16} />
               </Button>
             </div>

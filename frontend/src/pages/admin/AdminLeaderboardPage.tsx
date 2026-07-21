@@ -216,11 +216,10 @@ export default function AdminLeaderboardPage() {
             <div className="flex items-center gap-2">
               <Button variant="outline" disabled={currentPage === 1} onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}>
                 <ChevronLeft size={16} />
-                Sebelumnya
               </Button>
               <span>Halaman {currentPage} / {totalPages}</span>
               <Button variant="outline" disabled={currentPage >= totalPages} onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}>
-                Berikutnya
+                
                 <ChevronRight size={16} />
               </Button>
             </div>

@@ -373,7 +373,6 @@ export default function TransactionManagementPage() {
                 disabled={currentPage === 1}
               >
                 <ChevronLeft size={16} />
-                Sebelumnya
               </Button>
               <div className="flex items-center gap-1">
                 {pageNumbers.map((page) => (
@@ -395,7 +394,6 @@ export default function TransactionManagementPage() {
                 onClick={() => setCurrentPage((p) => Math.min(meta?.totalPages ?? 1, p + 1))}
                 disabled={currentPage === (meta?.totalPages ?? 1)}
               >
-                Berikutnya
                 <ChevronRight size={16} />
               </Button>
             </div>

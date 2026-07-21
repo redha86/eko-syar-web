@@ -126,9 +126,9 @@ export default function NotificationPage() {
         {!notificationsQuery.isLoading && notifications.length > 0 && <div className="flex flex-col gap-3 border-t border-slate-100 px-5 py-4 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <p>Menampilkan {notifications.length} dari {total} notifikasi</p>
           <div className="flex items-center gap-2">
-            <Button variant="outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page === 1}><ChevronLeft size={16} />Sebelumnya</Button>
+            <Button variant="outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page === 1}><ChevronLeft size={16} /></Button>
             <div className="flex gap-1">{pageNumbers.map((item) => <button key={item} onClick={() => setPage(item)} className={`h-9 w-9 rounded-lg border text-sm ${page === item ? "border-blue-500 bg-blue-500 text-white" : "border-slate-200"}`}>{item}</button>)}</div>
-            <Button variant="outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page === totalPages}>Berikutnya<ChevronRight size={16} /></Button>
+            <Button variant="outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page === totalPages}><ChevronRight size={16} /></Button>
           </div>
         </div>}
       </div>
