@@ -15,7 +15,6 @@ COPY . .
 RUN npx prisma generate
 RUN npm run build
 
-
 # ==========================
 # Runtime Stage
 # ==========================
@@ -28,11 +27,15 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/prisma ./prisma
 
-# Buat folder uploads kosong
+RUN mkdir -p uploads
 RUN mkdir -p uploads/certificates
-
-EXPOSE 3000
+RUN mkdir -p uploads/modules
+RUN mkdir -p uploads/payment-proofs
+RUN mkdir -p uploads/profile
+RUN mkdir -p uploads/thumbnails
 
 ENV NODE_ENV=production
 
-CMD ["node", "dist/main"]
+EXPOSE 3000
+
+CMD ["node", "dist/src/main.js"]
