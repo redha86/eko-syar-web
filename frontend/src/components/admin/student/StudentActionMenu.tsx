@@ -34,18 +34,13 @@ export function StudentActionMenu({
 }: Props) {
   const [open, setOpen] = useState(false);
 
-  const menuRef =
-    useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    function handleClickOutside(
-      event: MouseEvent
-    ) {
+    function handleClickOutside(event: MouseEvent) {
       if (
         menuRef.current &&
-        !menuRef.current.contains(
-          event.target as Node
-        )
+        !menuRef.current.contains(event.target as Node)
       ) {
         setOpen(false);
       }
@@ -69,60 +64,55 @@ export function StudentActionMenu({
       ref={menuRef}
       className="relative"
     >
+      {/* Trigger */}
       <button
-        onClick={() =>
-          setOpen((prev) => !prev)
-        }
-        className="rounded-lg p-2 transition "
+        onClick={() => setOpen((prev) => !prev)}
+        className="rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
       >
         <MoreVertical size={18} />
       </button>
 
       {open && (
-        <div className="absolute right-0 z-30 mt-2 w-48 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+        <div className="absolute right-0 z-30 mt-2 w-48 overflow-hidden rounded-xl border border-slate-200 bg-white py-2 shadow-xl">
 
-          {/* DETAIL */}
+          {/* Detail */}
 
           <button
             onClick={() => {
               onView(student);
               setOpen(false);
             }}
-            className="flex w-full items-center gap-3 px-4 py-3 text-left transition "
+            className="flex w-full items-center gap-3 px-4 py-3 text-left text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-700"
           >
             <Eye size={17} />
-
-            Detail
+            <span>Detail</span>
           </button>
 
-          {/* EDIT */}
+          {/* Edit */}
 
           <button
             onClick={() => {
-              setOpen(false);
               onEdit(student);
+              setOpen(false);
             }}
-            className="flex w-full items-center gap-3 px-4 py-3 text-left transition "
+            className="flex w-full items-center gap-3 px-4 py-3 text-left text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-700"
           >
             <Pencil size={17} />
-
-            Edit
+            <span>Edit</span>
           </button>
 
-          {/* DELETE */}
+          {/* Delete */}
 
           <button
             onClick={() => {
-              setOpen(false);
               onDelete(student);
+              setOpen(false);
             }}
-            className="flex w-full items-center gap-3 px-4 py-3 text-left text-red-600 transition hover:bg-red-50"
+            className="flex w-full items-center gap-3 px-4 py-3 text-left text-red-600 transition-colors hover:bg-red-50 hover:text-red-600"
           >
             <Trash2 size={17} />
-
-            Hapus
+            <span>Hapus</span>
           </button>
-
         </div>
       )}
     </div>
