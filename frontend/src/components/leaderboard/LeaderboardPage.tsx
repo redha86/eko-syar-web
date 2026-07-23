@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Trophy } from "lucide-react";
 
 import { LeaderboardHeader } from "@/components/leaderboard/LeaderboardHeader";
 import { getStudentDashboardRequest } from "@/api/dashboard.api";
