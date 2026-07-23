@@ -192,7 +192,7 @@ export default function AdminLeaderboardPage() {
 
                   return (
                     <tr key={student.id} className="border-t border-slate-100">
-                      <td className="px-6 py-4 font-semibold">#{rank}</td>
+                      <td className="px-6 py-4 font-semibold">{rank}</td>
                       <td className="px-6 py-4">
                         <p className="font-semibold text-slate-900">{student.name}</p>
                         <p className="text-sm text-slate-500">{student.email}</p>

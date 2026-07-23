@@ -17,6 +17,7 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { ProfileModule } from './modules/profile/profile.module';
 import { SettingsModule } from './modules/settings/settings.module';
 import { PaymentSettingsModule } from './modules/payment-settings/payment-settings.module';
+import { LeaderboardModule } from './modules/leaderboard/leaderboard.module';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { PaymentSettingsModule } from './modules/payment-settings/payment-settin
     ProfileModule,
     SettingsModule,
     PaymentSettingsModule,
+    LeaderboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],
